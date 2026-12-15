@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Events Demonstration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, button, select {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        #mouseArea {
+            background: lightblue;
+            padding: 40px;
+            margin: 15px;
+            text-align: center;
+        }
+
+        #output {
+            background: #eeeeee;
+            padding: 15px;
+            margin-top: 15px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+
+<body onload="pageLoaded()"
+      onresize="windowResized()"
+      onscroll="pageScrolled()">
+
+<div class="container">
+
+    <h1>HTML Events Demonstration</h1>
+
+    <!-- 1. WINDOW EVENTS -->
+    <h2>1. Window Events</h2>
+
+    <button onclick="showMessage('Window Focus Event')">
+        Test Focus
+    </button>
+
+    <p id="windowOutput">Window event output</p>
+
+    <!-- 2. FORM ELEMENT EVENTS -->
+    <h2>2. Form Element Events</h2>
+
+    <form onsubmit="submitForm(event)">
+
+        <label>Enter Your Name:</label>
+        <input type="text"
+               id="username"
+               placeholder="Enter name"
+               onfocus="inputFocus()"
+               onblur="inputBlur()"
+               onchange="inputChanged()"
+               oninput="inputTyping()">
+
+        <br>
+
+        <label>Select Course:</label>
+
+        <select id="course" onchange="courseChanged()">
+            <option value="">Select Course</option>
+            <option value="BCA">BCA</option>
+            <option value="BIT">BIT</option>
+            <option value="M.Tech CS">M.Tech CS</option>
+        </select>
+
+        <br>
+
+        <button type="submit">Submit Form</button>
+
+        <button type="reset">Reset Form</button>
+
+    </form>
+
+    <p id="formOutput"></p>
+
+    <!-- 3. KEYBOARD EVENTS -->
+    <h2>3. Keyboard Events</h2>
+
+    <input type="text"
+           id="keyboardInput"
+           placeholder="Press any key"
+           onkeydown="keyDown(event)"
+           onkeyup="keyUp(event)">
+
+    <p id="keyboardOutput"></p>
+
+    <!-- 4. MOUSE EVENTS -->
+    <h2>4. Mouse Events</h2>
+
+    <div id="mouseArea"
+         onclick="mouseClick()"
+         ondblclick="mouseDoubleClick()"
+         onmouseover="mouseOver()"
+         onmouseout="mouseOut()"
+         onmousedown="mouseDown()"
+         onmouseup="mouseUp()">
+
+        Move mouse, click or double-click here.
+    </div>
+
+    <p id="mouseOutput"></p>
+
+    <hr>
+
+    <h2>Event Output</h2>
+    <div id="output">Events will be displayed here.</div>
+
+    <!-- Extra content to demonstrate scrolling -->
+    <div style="height:500px;">
+        <h3>Scroll Down to Test Window Scroll Event</h3>
+        <p>Additional content for scrolling demonstration.</p>
+    </div>
+
+</div>
+
+<script>
+
+// Common output function
+function showMessage(message) {
+    document.getElementById("output").innerHTML = message;
+}
+
+// =================================
+// 1. WINDOW EVENTS
+// =================================
+
+function pageLoaded() {
+    showMessage("Window Event: Page Loaded Successfully!");
+}
+
+function windowResized() {
+    document.getElementById("windowOutput").innerHTML =
+        "Window resized!";
+}
+
+function pageScrolled() {
+    document.getElementById("windowOutput").innerHTML =
+        "Page is scrolling!";
+}
+
+
+// =================================
+// 2. FORM ELEMENT EVENTS
+// =================================
+
+function inputFocus() {
+    showMessage("Form Event: Input field focused.");
+}
+
+function inputBlur() {
+    showMessage("Form Event: Input field lost focus.");
+}
+
+function inputChanged() {
+    showMessage("Form Event: Input value changed.");
+}
+
+function inputTyping() {
+    showMessage("Form Event: User is typing.");
+}
+
+function courseChanged() {
+    let course = document.getElementById("course").value;
+
+    document.getElementById("formOutput").innerHTML =
+        "Selected Course: " + course;
+}
+
+function submitForm(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("username").value;
+    let course = document.getElementById("course").value;
+
+    document.getElementById("formOutput").innerHTML =
+        "Name: " + name + "<br>Course: " + course;
+
+    showMessage("Form submitted successfully!");
+}
+
+
+// =================================
+// 3. KEYBOARD EVENTS
+// =================================
+
+function keyDown(event) {
+    document.getElementById("keyboardOutput").innerHTML =
+        "Key Down: " + event.key;
+}
+
+function keyUp(event) {
+    document.getElementById("keyboardOutput").innerHTML +=
+        "<br>Key Up: " + event.key;
+}
+
+
+// =================================
+// 4. MOUSE EVENTS
+// =================================
+
+function mouseClick() {
+    document.getElementById("mouseOutput").innerHTML =
+        "Mouse Event: Single Click!";
+}
+
+function mouseDoubleClick() {
+    document.getElementById("mouseOutput").innerHTML =
+        "Mouse Event: Double Click!";
+}
+
+function mouseOver() {
+    document.getElementById("mouseOutput").innerHTML =
+        "Mouse Event: Mouse Over!";
+}
+
+function mouseOut() {
+    document.getElementById("mouseOutput").innerHTML =
+        "Mouse Event: Mouse Out!";
+}
+
+function mouseDown() {
+    document.getElementById("mouseOutput").innerHTML =
+        "Mouse Event: Mouse Button Pressed!";
+}
+
+function mouseUp() {
+    document.getElementById("mouseOutput").innerHTML =
+        "Mouse Event: Mouse Button Released!";
+}
+
+</script>
+
+</body>
+</html>
